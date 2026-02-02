@@ -1,3 +1,4 @@
+
 Cat systems support CPU interrupts which immediately stop what the CPU is doing and jump the instruction pointer to new code. You may trigger an interrupt with the `int` instruction manually, interrupts are also triggered by errors and user input.
 
 Interrupts `0x00`-`0x0F` are considered error interrupts and will halt the machine by default if not handled. All other interrupts will by default do nothing.
@@ -31,6 +32,7 @@ The following interrupts are given meaning by default:
 | 84           | Get Display Buf Start |                                             | false      | Returns the start address of the display buffer in r0      |
 | 85           | Get Uptime MSEC       |                                             | false      | Returns the uptime in milliseconds in r0                   |
 | 86           | Refresh Screen        |                                             | false      | Update the display with new data in the display buffer     |
+| 87           | Update Display Mode   | r1 - display mode                           | false      | Changes display mode, returns 1 in r0 when mode is invalid |
 | 90           | DEBUG: Print Number   | r1 - number to print                        | false      | Prints a number with a \n, only possible in debug mode     |
 
 As shown above, some interrupts exist as function calls into the system, allowing you to do things like write to the VM's console. You can call them like functions.
