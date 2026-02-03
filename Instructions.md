@@ -91,3 +91,7 @@ The following table is available in CSV in the repository:
 | 4b      | OUT         | i, r    |                                                                  | 12     |
 | 4c      | OUT         | i, i    |                                                                  | 12     |
 | 4d      | NOP         |         | Do nothing for 1 cycle                                           | 1      |
+| 4e      | SHL         | r, r    |                                                                  | 3      |
+| 4f      | SHL         | r, i    |                                                                  | 3      |
+| 50      | SHR         | r, r    |                                                                  | 3      |
+| 51      | SHR         | r, i    |                                                                  | 3      |
