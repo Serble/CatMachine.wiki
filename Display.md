@@ -23,8 +23,8 @@ Sprites:
  - sprites will scroll with tiles
 
 ```
-sprite attributes: 0b0       0           0      0      0000
-                     visible draw_behind v-flip h-flip palette
+sprite attributes: 0b0       0           0      0      0      000
+                     visible draw_behind v-flip h-flip unused palette
 ```
 
 ### 512x384 Tiled:
