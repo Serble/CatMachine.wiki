@@ -32,7 +32,7 @@ The following interrupts are given meaning by default:
 | 84           | Get Display Buf Start |                                             | false      | Returns the start address of the display buffer in r0      |
 | 85           | Get Uptime MSEC       |                                             | false      | Returns the uptime in milliseconds in r0                   |
 | 86           | Refresh Screen        |                                             | false      | Update the display with new data in the display buffer     |
-| 87           | Update Display Mode   | r1 - display mode                           | false      | Changes display mode, returns 1 in r0 when mode is invalid |
+| 87           | Update Display Mode   | r1 - display mode, r2 - buffer pointer      | false      | Changes display mode and uses the buffer pointer for the data to render, returns 1 in r0 when mode is invalid |
 | 90           | DEBUG: Print Number   | r1 - number to print                        | false      | Prints a number with a \n, only possible in debug mode     |
 
 As shown above, some interrupts exist as function calls into the system, allowing you to do things like write to the VM's console. You can call them like functions.
