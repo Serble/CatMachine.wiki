@@ -29,7 +29,7 @@ sprite attributes: 0b0       0           0      0      0      000
                      visible draw_behind v-flip h-flip unused palette
 ```
 
-### 512x384 Tiled:
+### 0x11: 512x384 Tiled:
 total size: 34_868 bytes
  - clear color: 4 bytes
  - 8 palettes: 16 colors each bgra, 64 bytes per palette, 512 bytes
