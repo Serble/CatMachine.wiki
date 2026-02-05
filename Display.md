@@ -4,7 +4,9 @@
 reserved means it is ignored and does nothing
 
 ## Buffer display modes (0x0X)
-these display modes are just raw bgra buffers  
+these display modes are just raw bgra buffers
+ - 0x00: 512x512, 1 048 576 bytes
+ - 0x01: 512x384,   786 432 bytes
 currently there is only a 512x512 version (0x00)
 
 ## Tiled display modes (0x1X)
