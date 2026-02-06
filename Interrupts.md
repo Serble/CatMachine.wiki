@@ -24,7 +24,7 @@ The following interrupts are given meaning by default:
 | d            | RESERVED              |                                             |            |                                                            |
 | e            | RESERVED              |                                             |            |                                                            |
 | f            | RESERVED              |                                             |            |                                                            |
-| 70           | Receive Input         | r1 - device id, r2 - input type, r3 - value | true       |                                                            |
+| 70           | Receive Input         | r1 - device id, r2 - input type, r3 - value | true       | device id: unique ID for telling the difference between devices, input type: for keyboards this is 0=key down 1=key up, value: button that was pressed (for keyboards this is the keycode, literally 'A' for the A key) |
 | 80           | Write to sout         | r1 - pointer to string (null terminated)    | false      |                                                            |
 | 81           | Halt                  |                                             | false      | Pause execution permanently                                |
 | 82           | Shutdown              |                                             | false      | Poweroff                                                   |
