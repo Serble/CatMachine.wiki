@@ -31,3 +31,6 @@ If hardware does one of the above functions then it should implement the relevan
 
 > When implementing hardware that follows its own protocol, please generate a random uint and always return that to avoid collisions with others and avoid confusion.
 
+# Protocols
+
+## Input Protocol
