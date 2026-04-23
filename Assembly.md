@@ -66,6 +66,29 @@ mydata:
 r0-3 inc is clobbered (Caller preserved)  
 rest is not clobbered (Callee preserved)
 
+For stack args they should be pushed right to left so that they can be popped in the natural order.
+
+For example:  
+```
+1st Arg: a
+2nd Arg: b
+3rd Arg: c
+4th Arg: d
+5th Arg: e
+6th Arg: f
+```
+
+then:
+```asm
+mov r1, a
+mov r2, b
+mov r3, c
+push f
+push e
+push d
+call someFunc
+```
+
 ## Memory Access
 To specify that you want to access memory, wrap the address source in `[]`. For example:
 ```asm
