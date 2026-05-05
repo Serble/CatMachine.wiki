@@ -40,13 +40,14 @@ If hardware does one of the above functions then it should implement the relevan
 ## Hardware Timer
 Send value for mode, then:
 
-**Mode 0 (New Timer):**  
-Send a single value for the duration of the timer in milliseconds. Once the time elapses the timer will emit an
-interrupt with code `0x60`.
+**Mode 1 (New Timer):**  
+Send a value for the duration of the timer in milliseconds, and then a timer ID. Once the time elapses the timer will emit an
+interrupt with code `0x71`, and the next value it will emit from the serial protocol will be the timer ID provided upon creation.
 
 For example to create a timer for 10ms do:
 ```asm
-OUT 0x03, 0x00
-OUT 0x04, 10
+OUT 0x03, 0x01     ; New Timer
+OUT 0x03, 10       ; 10ms
+OUT 0x03, 5        ; Timer ID of 5
 ; Timer is now set
 ```
