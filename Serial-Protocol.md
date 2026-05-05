@@ -13,7 +13,8 @@ A port number is a `uint` (4 bytes) and therefore has too many different values 
 | 0x0 | Input Device |
 | 0x1 | Sound Device |
 | 0x2 | Storage Device |
-| 0x3-0xF | Reserved |
+| 0x3 | Hardware Timer |
+| 0x4-0xF | Reserved |
 | 0x10+ | Any |
 
 ## Discovery
@@ -21,11 +22,12 @@ In order to make it easy for software to determinate whether a device exists or 
 - Software sends `0` (capabilities request) to hardware
 - Hardware should respond with an ID representing what it does the next time `in` is called (see the hardware types table below)
 
-| Hardware Type | ID |
-|---------------|----|
-| Input Device | 0 |
-| Sound Device | 1 |
-| Storage Device | 2 |
+| Hardware Type  | ID |
+|----------------|----|
+| Input Device   | 0  |
+| Sound Device   | 1  |
+| Storage Device | 2  |
+| Hardware Timer | 3  |
 
 If hardware does one of the above functions then it should implement the relevant protocol defined in this document and return the relevant ID when queried.
 
@@ -34,3 +36,17 @@ If hardware does one of the above functions then it should implement the relevan
 # Protocols
 
 ## Input Protocol
+
+## Hardware Timer
+Send value for mode, then:
+
+**Mode 0 (New Timer):**  
+Send a single value for the duration of the timer in milliseconds. Once the time elapses the timer will emit an
+interrupt with code `0x60`.
+
+For example to create a timer for 10ms do:
+```asm
+OUT 0x03, 0x00
+OUT 0x04, 10
+; Timer is now set
+```
