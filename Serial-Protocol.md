@@ -1,6 +1,3 @@
-> This is WIP, this has not yet been implemented.
-
-
 There are two types of serial instructions, `in` and `out`. You specify a port and then get or receive data from that port. In the VM, virtual 'hardware' can register itself as a serial device, this allows applications to interact with a wide variety of things using one simple protocol.
 
 ## Ports
@@ -14,7 +11,8 @@ A port number is a `uint` (4 bytes) and therefore has too many different values 
 | 0x1 | Sound Device |
 | 0x2 | Storage Device |
 | 0x3 | Hardware Timer |
-| 0x4-0xF | Reserved |
+| 0x4 | Network Card |
+| 0x5-0xF | Reserved |
 | 0x10+ | Any |
 
 ## Discovery
@@ -28,6 +26,7 @@ In order to make it easy for software to determinate whether a device exists or 
 | Sound Device   | 1  |
 | Storage Device | 2  |
 | Hardware Timer | 3  |
+| Network Card   | 4  |
 
 If hardware does one of the above functions then it should implement the relevant protocol defined in this document and return the relevant ID when queried.
 
@@ -51,3 +50,7 @@ OUT 0x03, 10       ; 10ms
 OUT 0x03, 5        ; Timer ID of 5
 ; Timer is now set
 ```
+
+## Network Card
+This is a virtual network card that behaves like you would expect a real one to. It is capable of sending ethernet frames over its virtual wire.
+> WIP
