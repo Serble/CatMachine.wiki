@@ -108,3 +108,5 @@ If the executor reads an opcode that is not in the table below, it raises interr
 | 57      | SETKSP      | i       | Set the kernel stack pointer (`ksp`) from an immediate.                                                              | 2      | Yes        |
 | 58      | GETKSP      | r       | Read the kernel stack pointer (`ksp`) into a register.                                                               | 2      | Yes        |
 | 59      | SYSCALL     |         | Trigger interrupt `0x10` from any privilege tier (the only way for User mode to enter the kernel directly).          | 64     | No         |
+| 5a      | UPTMS       |         | Read VM uptime in milliseconds. Low 32 bits go in `r0`, high 32 bits in `r1`.                                        | 12     | No         |
+| 5b      | UPTNS       |         | Read VM uptime in nanoseconds. Low 32 bits go in `r0`, high 32 bits in `r1`.                                         | 8      | No         |
