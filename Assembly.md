@@ -1,5 +1,15 @@
 # Cat Assembly Language Specification
 
+The Cat assembler (`CatAssembler`) takes one or more `.cat` source files and emits a flat ROM binary alongside an optional debug-symbol file. Source is line-oriented and case-insensitive for mnemonics and register names.
+
+Invocation:
+
+```sh
+CatAssembler <input.cat> [-o output.bin]
+```
+
+The assembler always writes a sibling `<output>.debug` file containing JSON debug symbols (see [Debug Symbols](#debug-symbols) below). The reference VM picks these up automatically when launched with `--debug`.
+
 ## Labels
 Labels just define absolute memory addresses that can then be used as constants throughout the code.
 A label is defined by writing the label name followed by a colon (`:`) at the beginning of a line. For example:
@@ -36,6 +46,7 @@ will directly define data in memory:
 - `D16` (Define Short): Defines one or more shorts (16 bits each).
 - `D32` (Define Word): Defines one or more words (32 bits each).
 - `DSTR` (Define String): Defines bytes from a string literal, not null-terminated by default.
+- `DFILE` (Define File): Inlines the raw contents of an external file into the ROM at the current position. The path is resolved relative to the directory containing the source file.
 - `RES8` (Reserve Byte): Places a certain number of 0x00 bytes in the file.
 - `RES16` (Reserve Short): Places a certain number of 0x0000 shorts in the file.
 - `RES32` (Reserve Word): Places a certain number of 0x00000000 words in the file.
@@ -47,6 +58,7 @@ mydata:
     D16 0x1234, 0x5678         ; Defines two shorts
     D32 0x12345678, 0x9ABCDEF0 ; Defines two words
     DSTR "Hello, World!\n\0"   ; Defines bytes for the string (including null terminator and newline)
+    DFILE "sprite.bin"         ; Inlines the raw bytes of sprite.bin at this position
 
     RES8 4                     ; Same as D8 0, 0, 0, 0
     RES16 4                    ; Same as D16 0, 0, 0, 0
@@ -165,3 +177,49 @@ main:
     mov r4, 0xFF
     print_three A, main - 3, r4
 ```
+## Includes
+
+You may pull in another source file as if it had been pasted at the point of the directive:
+
+```asm
+#include "std.cat"
+#include "graphics/sprites.cat"
+```
+
+The path is resolved relative to the directory containing the source file performing the include. Included files participate in the same global label and constant namespace, so they can refer to (and be referred to by) anything in the including file.
+
+There is no include guard – including the same file twice will produce duplicate-label errors. The convention is to include each support file exactly once from a top-level entry file.
+
+## Jump-Style Mnemonics
+
+The conditional jump family (`jmp`, `jz`/`je`, `jnz`/`jne`, `jul`, `jule`, `jug`, `juge`, `jil`, `jile`, `jig`, `jige`) and `call` accept a single address-shaped operand in assembly. The assembler automatically encodes the underlying two-argument form `(register, immediate)`:
+
+- `jmp label`     – encoded as `(0xFF, label)`. The CPU treats register `0xFF` as "no base", so this is an absolute jump.
+- `jmp r1`        – encoded as `(r1, 0)`. Jumps to whatever absolute address `r1` holds.
+- `jmp r1 + label`– encoded as `(r1, label)`. Useful for jump tables.
+
+The same shorthand applies to `call`.
+
+## Debug Symbols
+
+Whenever the assembler produces an output file it also writes a sibling `<output>.debug` JSON file containing a [`DebugTable`](https://github.com/Serble/CatMachine/blob/master/CatData/DebugTable.cs):
+
+```json
+{
+  "Symbols": [
+    { "FilePos": 0,  "Line": 12, "RawLine": "mov r1, 5" },
+    { "FilePos": 6,  "Line": 13, "RawLine": "add r1, r2" }
+  ],
+  "Labels": {
+    "main":   0,
+    "loop":   16
+  }
+}
+```
+
+- `Symbols` records, for every assembled instruction, the byte offset in the output (`FilePos`), the original source line number, and the un-tokenised text of the line that produced it.
+- `Labels` is a flat map from label name to its assembled address. It contains both global and local labels (with their fully-qualified names).
+
+The file is JSON for ease of consumption by external tooling. The reference VM loads it automatically when launched as `CatVM <rom> --debug`, enabling source-line lookup, symbolic breakpoints (`break symbol main`, `break line 42`), and stack traces that show function names instead of bare addresses.
+
+The same record types live in the `CatData` project so that any other tool (Catnip compiler, future debuggers, IDE plugins) can produce or consume `.debug` files without depending on the assembler.
